@@ -325,10 +325,9 @@ class AnalyzeCommand(DatabaseCommand, ListLocalDatabasesMixin, AICommandMixin, C
     def _resolve_codebase(self, analysis: Analysis) -> None:
         """Point the sandbox at the client code the task concerns.
 
-        Which code that is cannot be worked out here: it takes the databases of the
-        task's subscription, read through Ps-Tools, and a hosted database willing to
-        name the repository its branch is built from. Both are private plugins, and one
-        of them overrides this to set :attr:`sandbox_repository`. Without it the
+        Which code that is cannot be worked out here: it takes a hosted database willing
+        to name the repository its branch is built from, which a private plugin knows
+        how to ask and overrides this to set :attr:`sandbox_repository`. Without it the
         analysis is made from the task and the standard source alone, which is what the
         version and the hosting are asked for.
 
