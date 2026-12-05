@@ -1,9 +1,8 @@
 """The seam between a task and a checkout of the client's code.
 
 An agent asked about a client should work in that client's repository, and nothing
-here can find it: it takes the databases of the task's subscription, which are read
-through Ps-Tools, and a hosted database willing to name the repository its branch is
-built from, which only ``odev-plugin-hosted`` knows how to ask. Both are private.
+here can find it: it takes a hosted database willing to name the repository its branch is
+built from, which only ``odev-plugin-hosted`` knows how to ask. That plugin is private.
 
 So this is where the question is asked, and a private plugin answers it. Unanswered,
 the commands fall back on what they can be told instead - the version and the hosting,
@@ -64,8 +63,8 @@ class ClientRepositoryMixin:
         repository is large, it lands on their disk for good, and the run happens
         either way - from the task and the standard source, only without the code.
         So it is asked for rather than taken, and only ever once, when there is a
-        repository to clone: everything before it is a question put to Ps-Tools and
-        the hosting, and a repository already checked out costs nothing to work in.
+        repository to clone: everything before it is a question put to the
+        hosting, and a repository already checked out costs nothing to work in.
         """
         if self.assume_repository_clone:
             return True

@@ -101,11 +101,10 @@ class Scaffold(AICommandMixin, ClientRepositoryMixin):
         """Work out which database the module is written for, and where its code lives.
 
         A module belongs in the repository of the client it is written for. Finding
-        that repository means reading the databases of the task's subscription, and
-        asking a hosted database which branch it is built from - neither of which this
-        plugin can do: the tracker is reached through Ps-Tools, and only
-        ``odev-plugin-hosted`` knows a database's repository. Both are private, so a
-        plugin that has them overrides this and sets :attr:`sandbox_repository`; here
+        that repository means asking a hosted database which branch it is built from,
+        which this plugin cannot do: only ``odev-plugin-hosted`` knows a database's
+        repository. It is private, so a plugin that has it overrides this and sets
+        :attr:`sandbox_repository`; here
         the version and the hosting are asked for instead, and the module is written
         wherever the command was called from.
 
